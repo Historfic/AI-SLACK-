@@ -1,0 +1,44 @@
+# ---- Secrets ----------------------------------------------------------------
+# Never commit real credentials. Only .env.example (placeholder values) is tracked.
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+!.env.example
+
+# ---- Node / package managers ------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ---- Build output -----------------------------------------------------------
+dist/
+build/
+out/
+.next/
+.cache/
+coverage/
+
+# ---- Logs -------------------------------------------------------------------
+*.log
+logs/
+
+# ---- Editor / OS junk -------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.swp
+*.swo
+
+# ---- Local-only n8n exports / scratch ---------------------------------------
+*.local.json
+scratch/
+tmp/

@@ -1,0 +1,62 @@
+{
+  "_mock_metadata": {
+    "note": "Mock for WF1's Meta branch. Matches the Meta Marketing API GET /act_<ID>/insights response shape with level=campaign&time_increment=1&date_preset=yesterday. The real Meta API returns all numeric fields as strings — preserved here. WF1 transform sums spend / impressions / clicks across data[] to produce one meta_daily row.",
+    "date": "2026-05-12",
+    "endpoint_simulated": "GET https://graph.facebook.com/v18.0/act_1234567890/insights?level=campaign&time_increment=1&fields=spend,impressions,clicks,cpm,cpc,ctr,campaign_id,campaign_name&time_range={'since':'2026-05-12','until':'2026-05-12'}",
+    "expected_aggregates_after_transform": {
+      "spend": "1120.00",
+      "impressions": 60500,
+      "clicks": 545
+    }
+  },
+  "data": [
+    {
+      "campaign_id": "23857000000001",
+      "campaign_name": "Prospecting - SS26",
+      "account_id": "act_1234567890",
+      "account_name": "Jeko Brands",
+      "spend": "580.00",
+      "impressions": "32000",
+      "clicks": "280",
+      "cpm": "18.13",
+      "cpc": "2.07",
+      "ctr": "0.875",
+      "date_start": "2026-05-12",
+      "date_stop": "2026-05-12"
+    },
+    {
+      "campaign_id": "23857000000002",
+      "campaign_name": "Retargeting - Site Visitors 30d",
+      "account_id": "act_1234567890",
+      "account_name": "Jeko Brands",
+      "spend": "380.00",
+      "impressions": "18000",
+      "clicks": "195",
+      "cpm": "21.11",
+      "cpc": "1.95",
+      "ctr": "1.083",
+      "date_start": "2026-05-12",
+      "date_stop": "2026-05-12"
+    },
+    {
+      "campaign_id": "23857000000003",
+      "campaign_name": "Catalog Sales - Bestsellers",
+      "account_id": "act_1234567890",
+      "account_name": "Jeko Brands",
+      "spend": "160.00",
+      "impressions": "10500",
+      "clicks": "70",
+      "cpm": "15.24",
+      "cpc": "2.29",
+      "ctr": "0.667",
+      "date_start": "2026-05-12",
+      "date_stop": "2026-05-12"
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "MjQZD"
+    }
+  }
+}

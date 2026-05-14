@@ -1,0 +1,64 @@
+{
+  "_mock_metadata": {
+    "note": "Mock for WF1's Pinterest branch. Matches the Pinterest Ads API v5 analytics response shape — top-level {summary_metrics, daily_metrics}. WF1 transform sums SPEND_IN_MICRO_DOLLAR / IMPRESSION_1 / CLICKTHROUGH_1 across daily_metrics[], then divides spend by 1,000,000.",
+    "date": "2026-05-12",
+    "endpoint_simulated": "GET https://api.pinterest.com/v5/ad_accounts/549755813888/analytics?start_date=2026-05-12&end_date=2026-05-12&granularity=DAY&columns=SPEND_IN_MICRO_DOLLAR,IMPRESSION_1,CLICKTHROUGH_1,OUTBOUND_CLICK_1&breakdown=CAMPAIGN_ID",
+    "field_naming_note": "Pinterest's analytics API uses ALL_CAPS_SNAKE_CASE for all metric column names. This is real, not a mock artefact.",
+    "currency_note": "SPEND_IN_MICRO_DOLLAR is misleadingly named: the value is in micro-units of the ad account's BILLING currency, not USD. Our account is EUR-billed, so divide by 1,000,000 to get EUR.",
+    "expected_aggregates_after_transform": {
+      "spend_eur": "295.00",
+      "spend_micros_total": 295000000,
+      "impressions": 84000,
+      "clicks": 180
+    }
+  },
+  "summary_metrics": {
+    "AD_ACCOUNT_ID": "549755813888",
+    "DATE_RANGE": { "start_date": "2026-05-12", "end_date": "2026-05-12" },
+    "SPEND_IN_MICRO_DOLLAR": 295000000,
+    "IMPRESSION_1": 84000,
+    "CLICKTHROUGH_1": 180,
+    "OUTBOUND_CLICK_1": 165
+  },
+  "daily_metrics": [
+    {
+      "data_status": "READY",
+      "DATE": "2026-05-12",
+      "CAMPAIGN_ID": "626736658101",
+      "CAMPAIGN_NAME": "Promoted Pins - Spring",
+      "AD_ACCOUNT_ID": "549755813888",
+      "SPEND_IN_MICRO_DOLLAR": 145000000,
+      "IMPRESSION_1": 42000,
+      "CLICKTHROUGH_1": 90,
+      "TOTAL_CLICKTHROUGH": 90,
+      "OUTBOUND_CLICK_1": 82,
+      "CTR": 0.00214
+    },
+    {
+      "data_status": "READY",
+      "DATE": "2026-05-12",
+      "CAMPAIGN_ID": "626736658102",
+      "CAMPAIGN_NAME": "Catalog Sales - Bestsellers",
+      "AD_ACCOUNT_ID": "549755813888",
+      "SPEND_IN_MICRO_DOLLAR": 95000000,
+      "IMPRESSION_1": 28000,
+      "CLICKTHROUGH_1": 60,
+      "TOTAL_CLICKTHROUGH": 60,
+      "OUTBOUND_CLICK_1": 55,
+      "CTR": 0.00214
+    },
+    {
+      "data_status": "READY",
+      "DATE": "2026-05-12",
+      "CAMPAIGN_ID": "626736658103",
+      "CAMPAIGN_NAME": "Awareness - Brand",
+      "AD_ACCOUNT_ID": "549755813888",
+      "SPEND_IN_MICRO_DOLLAR": 55000000,
+      "IMPRESSION_1": 14000,
+      "CLICKTHROUGH_1": 30,
+      "TOTAL_CLICKTHROUGH": 30,
+      "OUTBOUND_CLICK_1": 28,
+      "CTR": 0.00214
+    }
+  ]
+}

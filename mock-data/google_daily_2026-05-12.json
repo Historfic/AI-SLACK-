@@ -1,0 +1,70 @@
+{
+  "_mock_metadata": {
+    "note": "Mock for WF1's Google branch. Matches the Google Ads API customers.googleAds:search response shape — a `results` array of campaign-day rows. WF1 transform sums metrics.cost_micros / impressions / clicks across results[], then divides cost_micros by 1,000,000 to get EUR.",
+    "date": "2026-05-12",
+    "endpoint_simulated": "POST https://googleads.googleapis.com/v17/customers/1234567890/googleAds:search   { query: 'SELECT campaign.id, campaign.name, segments.date, metrics.cost_micros, metrics.impressions, metrics.clicks FROM campaign WHERE segments.date = \"2026-05-12\"' }",
+    "field_naming_note": "The real Google Ads API serialises responses in camelCase (costMicros, averageCpc). This mock uses snake_case (cost_micros, average_cpc) to match the project spec and the convention used by several official SDKs (python-google-ads, ruby-google-ads).",
+    "expected_aggregates_after_transform": {
+      "spend_eur": "860.00",
+      "spend_micros_total": 860000000,
+      "impressions": 25800,
+      "clicks": 415
+    }
+  },
+  "results": [
+    {
+      "campaign": {
+        "resource_name": "customers/1234567890/campaigns/9876543201",
+        "id": "9876543201",
+        "name": "Search - Brand"
+      },
+      "segments": {
+        "date": "2026-05-12"
+      },
+      "metrics": {
+        "cost_micros": 350000000,
+        "impressions": 8500,
+        "clicks": 180,
+        "average_cpc": 1944444,
+        "ctr": 0.0212
+      }
+    },
+    {
+      "campaign": {
+        "resource_name": "customers/1234567890/campaigns/9876543202",
+        "id": "9876543202",
+        "name": "Search - Non-Brand"
+      },
+      "segments": {
+        "date": "2026-05-12"
+      },
+      "metrics": {
+        "cost_micros": 380000000,
+        "impressions": 12500,
+        "clicks": 175,
+        "average_cpc": 2171428,
+        "ctr": 0.0140
+      }
+    },
+    {
+      "campaign": {
+        "resource_name": "customers/1234567890/campaigns/9876543203",
+        "id": "9876543203",
+        "name": "Display - Remarketing"
+      },
+      "segments": {
+        "date": "2026-05-12"
+      },
+      "metrics": {
+        "cost_micros": 130000000,
+        "impressions": 4800,
+        "clicks": 60,
+        "average_cpc": 2166666,
+        "ctr": 0.0125
+      }
+    }
+  ],
+  "field_mask": "campaign.id,campaign.name,segments.date,metrics.cost_micros,metrics.impressions,metrics.clicks,metrics.average_cpc,metrics.ctr",
+  "request_id": "Zk9Lw4-r-mockRequestId-2026-05-12",
+  "query_resource_consumption": "104"
+}
